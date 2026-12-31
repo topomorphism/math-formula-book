@@ -1776,7 +1776,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="hside">
       <div class="hband">
-        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v5.5</small></h1><p class="stat" id="stat"></p></header>
+        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v5.7</small></h1><p class="stat" id="stat"></p></header>
         <div class="srow"><label class="sr" for="q">搜尋公式</label>
         <input id="q" type="search" placeholder="搜尋公式，例如：海龍" autocomplete="off" value="${esc(ui.q)}">
         <button class="chip favchip" type="button" data-act="fav" aria-pressed="${ui.onlyFav}">${favIcon(ui.onlyFav)}<span>收藏</span></button></div>
@@ -1785,7 +1785,7 @@ function renderHome() {
       <div class="tagrow${ui.tag || ui.q ? ' on' : ''}" role="group" aria-label="篩選標籤">${TAGL.map(([k, n]) => `<button class="chip tagchip" type="button" data-tag="${esc(k)}" aria-pressed="${ui.tag === k}">${esc(n)}</button>`).join('')}</div>
     </div>
     <main class="hmain"><div id="list"></div>
-    <p class="foot">第 1～15 單元依講義整理並補上課綱內容，第 16 單元起依課綱編寫。範例皆已驗算，正式考試請以課本與老師講義為準。</p></main>`;
+    <p class="foot">GitHub 版網址：<a href="https://topomorphism.github.io/math-formula-book/" target="_blank" rel="noopener">topomorphism.github.io/math-formula-book</a></p></main>`;
   $('q').addEventListener('input', e => { ui.q = e.target.value; updateList(); });
   $('q').addEventListener('focus', () => { const tr = app.querySelector('.tagrow'); if (tr) tr.classList.add('on'); });
   updateChips(); updateList();
