@@ -1776,7 +1776,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="hside">
       <div class="hband">
-        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v5.4</small></h1><p class="stat" id="stat"></p></header>
+        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v5.5</small></h1><p class="stat" id="stat"></p></header>
         <div class="srow"><label class="sr" for="q">搜尋公式</label>
         <input id="q" type="search" placeholder="搜尋公式，例如：海龍" autocomplete="off" value="${esc(ui.q)}">
         <button class="chip favchip" type="button" data-act="fav" aria-pressed="${ui.onlyFav}">${favIcon(ui.onlyFav)}<span>收藏</span></button></div>
@@ -23760,14 +23760,14 @@ function mmDraw() {
   const R = mk('mr', esc(P.root), 0, a); let y = 0; const L = [];
   P.mm.forEach((l, t) => {
     const on = mmA || mmO === t, T = mk('mt', `<b>${esc(PU.topics[t].title)}</b><small>${esc(P.st[t])}</small>`, a + g, b, ['mt', t]); T.setAttribute('aria-expanded', String(on));
-    const K = on ? l.map((q, i) => { const p = BYID[q[3]], k = mk(p.p.adv ? 'ad' : '', `${esc(q[0])}`, a + b + 2 * g, c, ['ml', t + '-' + i]); k.setAttribute('aria-pressed', String(mmS === t + '-' + i)); return k; }) : [];
+    const K = on ? l.map((q, i) => { const p = BYID[q[3]], k = mk(p.p.adv ? 'ad' : '', inline(q[0]), a + b + 2 * g, c, ['ml', t + '-' + i]); k.setAttribute('aria-pressed', String(mmS === t + '-' + i)); return k; }) : [];
     const hk = K.reduce((s, k) => s + k.offsetHeight + 8, 0) - (K.length ? 8 : 0), h = Math.max(T.offsetHeight, hk); T.style.top = y + (h - T.offsetHeight) / 2 + 'px'; let z = y + (h - hk) / 2; K.forEach(k => { k.style.top = z + 'px'; z += k.offsetHeight + 8; }); L.push([T, K]); y += h + 12;
   });
   y = Math.max(y - 12, R.offsetHeight); e.style.height = y + 'px'; R.style.top = (y - R.offsetHeight) / 2 + 'px';
   const m = q => q.offsetTop + q.offsetHeight / 2, C = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}"/>`;
   v.setAttribute('viewBox', `0 0 ${W} ${y}`); v.innerHTML = L.map(([T, K]) => C(a, m(R), a + g, m(T)) + K.map(k => C(a + g + b, m(T), a + b + 2 * g, m(k))).join('')).join('');
 }
-function mmShow(k) { mmS = k; const [t, i] = k.split('-').map(Number), q = PU.pre.mm[t][i]; $('mm').querySelectorAll('[data-ml]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.ml === k))); $('mmc').innerHTML = `<p><b>${esc(q[0])}</b>${BYID[q[3]].p.adv ? '　<span class="pill dp">加深</span>' : ''}</p><p class="mmf">${inline(q[1])}</p><p>班遊：${inline(q[2])}</p><p>${pgA(q[3])}</p>`; relayout(); }
+function mmShow(k) { mmS = k; const [t, i] = k.split('-').map(Number), q = PU.pre.mm[t][i]; $('mm').querySelectorAll('[data-ml]').forEach(e => e.setAttribute('aria-pressed', String(e.dataset.ml === k))); $('mmc').innerHTML = `<p><b>${inline(q[0])}</b>${BYID[q[3]].p.adv ? '　<span class="pill dp">加深</span>' : ''}</p><p class="mmf">${inline(q[1])}</p><p>例：${inline(q[2])}</p><p>${pgA(q[3])}</p>`; relayout(); }
 const calm = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 document.addEventListener('click', e => {
   const A = e.target.closest('a.prl'); if (A && !curId) { BACK = [{ id: location.hash.slice(1), y: window.scrollY }]; _xlNav = true; return; }
