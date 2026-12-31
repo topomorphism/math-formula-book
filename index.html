@@ -1216,6 +1216,10 @@ html.nkw #app { user-select: none; -webkit-user-select: none; -webkit-touch-call
 @media (max-width: 460px) { .bar:has(.nkb) { gap: 5px; } .bar:has(.nkb) .fz { width: 48px; font-size: 12.5px; } .bar:has(.nkb) .fav { width: 34px; } .bar:has(.nkb):has(.backxl) .nkt { display: none; } }
 @media (max-width: 359px) { .bar:has(.nkb) .nkt { display: none; } .bar:has(.nkb) { gap: 4px; } }
 @media print { .nkb { display: none; } }
+.nl10 .tqd { margin: 14px 0 0; text-align: center; font-family: var(--font); font-size: 0.95rem; color: var(--ink); text-wrap: balance; white-space: pre-line; } .nl10 .tqd.ok { color: var(--accent); font-weight: 600; } .nl10 .tqd[hidden] { display: none; } .slb .tq55p { display: inline-block; }
+.ldh { margin: 4px 0 2px; } .ldh p { margin: 0; font-weight: 600; } .ldh .ldt { margin-bottom: 6px; color: var(--accent); font-family: var(--font); font-size: 0.92rem; }
+.slp .slq.lds { position: relative; } .lds .exq1 { min-height: 38px; margin: 0; padding-right: 92px; } .lds .sla { margin: 0; } .lds .sla > summary { position: absolute; right: 0; top: 12px; padding: 5px 12px; font-size: 0.85rem; } .lds .sla[open] > :nth-child(2) { margin-top: 8px; }
+.ldn { margin-right: 8px; color: var(--accent); font-family: var(--font); font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -1776,7 +1780,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="hside">
       <div class="hband">
-        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v5.7</small></h1><p class="stat" id="stat"></p></header>
+        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v6.0</small></h1><p class="stat" id="stat"></p></header>
         <div class="srow"><label class="sr" for="q">搜尋公式</label>
         <input id="q" type="search" placeholder="搜尋公式，例如：海龍" autocomplete="off" value="${esc(ui.q)}">
         <button class="chip favchip" type="button" data-act="fav" aria-pressed="${ui.onlyFav}">${favIcon(ui.onlyFav)}<span>收藏</span></button></div>
@@ -2256,7 +2260,7 @@ function quizClick(el) {
   }
   if (act === 'clear' && u) {
     if (!_clr) { _clr = 1; el.textContent = '確定清除？收集、徽章、最高分和存檔都會消失，再按一次'; return; }
-    QR = normQR({}); SV = {}; UQ = null; G = null; ATV = ''; ['set', 'best', 'seen', 'past'].forEach(k => { FS[k] = {}; }); FS.h = []; saveFS(); P7 = {}; F7 = null; saveQR(); saveSV(); VIEW.quiz(u); window.scrollTo(0, 0); toast('已清除作答紀錄'); return;
+    QR = normQR({}); SV = {}; UQ = null; G = null; ATV = ''; ['set', 'best', 'seen', 'past', 'ok'].forEach(k => { FS[k] = {}; }); FS.h = []; saveFS(); P7 = {}; F7 = null; saveQR(); saveSV(); VIEW.quiz(u); window.scrollTo(0, 0); toast('已清除作答紀錄'); return;
   }
   if (k === 'exam' && UQ && !UQ.done) {
     if (act === 'quit') { if (_sure !== 'quit') { _sure = 'quit'; el.textContent = '確定放棄？這一份不會計分'; return; } _sure = ''; dropExam(u.unit); UQ = null; renderExam(u); window.scrollTo(0, 0); return; }
@@ -23661,7 +23665,7 @@ function slimPage(x) {
   if (L[3].length) pan.m.append(h('進階題（前標以上）'), ...L[3]);
   dem.forEach(e => pan.d.appendChild(e));
   if (ad) { const w = document.createElement('div'); w.className = 'dpi'; [...pan.m.childNodes].forEach(n => w.appendChild(n)); if (w.children.length) M.appendChild(w); }
-  const T = [['q', n0.q ? `練習 ${n0.q} 題` : '練習'], ['d', '看動態'], ['m', '加深']].filter(([k]) => pan[k].children.length), bar = mk('slb', T.map(([k, n]) => `<button type="button" data-slp="${k}" aria-expanded="false" aria-controls="slp-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${SLI[k]}</svg><span>${n}</span></button>`).join(''));
+  const T = [['q', '練習'], ['d', '看動態'], ['m', '加深']].filter(([k]) => pan[k].children.length), bar = mk('slb', T.map(([k, n]) => `<button type="button" data-slp="${k}" aria-expanded="false" aria-controls="slp-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${SLI[k]}</svg><span>${n}</span></button>`).join(''));
   if (T.length) M.appendChild(bar); T.forEach(([k]) => { pan[k].id = 'slp-' + k; pan[k].hidden = true; M.appendChild(pan[k]); }); pan.m.classList.add('dpb'); slOpen = '';
   if (x.u.pre) { if (x.t.title === '題型總整理') app.querySelector('.unit-line').textContent = `第${x.u.unit}單元 ${x.u.title} · 題型總整理`; if (x.p === x.u.topics[0].pages[0]) app.querySelector('.pn').firstElementChild.outerHTML = `<a href="#pre-${x.u.unit}"><small>← 上一頁</small><span>楔子：${esc(x.u.pre.t)}</span></a>`; }
   if (x.u.fl && x.u.fl.at === x.p.id) { const q = M.querySelector('.nlp'); if (q) q.insertAdjacentHTML('afterend', dgm(x.u.fl, 'fl' + x.u.unit)); }
@@ -23789,8 +23793,8 @@ const tenOpt = (O, big) => O.map(([k, a, b], i) => `<button type="button" data-t
 /* 題目合在一起：這一節原本的 3 題，加上題庫的 8 題（要先載入）。big＝上課用，只放沒有圖的 */
 const tenN = id => BYID[id].p.ten.length + (BYID[id].u.fast ? 8 : 0);
 function tenPool(id, big) {
-  const x = BYID[id], A = x.p.ten.map((q, i) => ({ q: q[0], o: q[1], id: `${id}#${8 + i}` })), B = x.u.fast && FB[x.u.unit];
-  return B ? A.concat(B.fast.filter(q => q.p === id && !q.n && !(big && q.f)).sort((a, b) => a.l - b.l).map(q => { const I = q.o.map((o, i) => i); return { q: q.q, f: q.f, id: q.i, o: (I.length < 3 ? I : [...shuf(I.filter(i => !F7Z.test(q.o[i]))), ...I.filter(i => F7Z.test(q.o[i]))]).map(i => [i === q.a ? 1 : 0, q.o[i], i === q.a ? q.w : '再想想。']) }; })) : A;
+  const x = BYID[id], A = x.p.ten.map((q, i) => ({ q: q[0], o: q[1], id: `${id}#${8 + i}` })).filter(q => !tqNo(q.id)), B = x.u.fast && FB[x.u.unit];
+  return B ? A.concat(B.fast.filter(q => q.p === id && !q.n && !tqNo(q.i) && !(big && q.f)).sort((a, b) => a.l - b.l).map(q => { const I = q.o.map((o, i) => i); return { q: q.q, f: q.f, id: q.i, o: (I.length < 3 ? I : [...shuf(I.filter(i => !F7Z.test(q.o[i]))), ...I.filter(i => F7Z.test(q.o[i]))]).map(i => [i === q.a ? 1 : 0, q.o[i], i === q.a ? q.w : '再想想。']) }; })) : A;
 }
 { const f0 = slimPage; slimPage = function (x) {
   f0.apply(this, arguments); if (!SLX || !x.p.ten) return; const id = x.p.id, e = app.querySelector('.sheet .nl10');
@@ -23802,8 +23806,8 @@ document.addEventListener('click', e => {
     const m = b.querySelector('small'), ok = b.dataset.tn === '1', big = b.closest('.tnb'), el = b.closest('.nl10'); b.setAttribute('aria-pressed', 'true'); b.classList.add(ok ? 'ok' : 'no'); m.hidden = false;
     if (big) { tenStop(big.closest('.demo')); tenFit(); return; }
     el.querySelector('.sr').textContent = m.textContent; el.querySelector('.tnr').hidden = false; const u = BYID[el.dataset.id].u;
-    if (u.fast && !el.dataset.d) { const S = (FS.seen[u.unit] = FS.seen[u.unit] || {}); S[el.dataset.q] = (S[el.dataset.q] || 0) + 1; FS.h.push([el.dataset.id, ok ? 1 : 0, Math.floor(Date.now() / 1000)]); if (FS.h.length > 600) FS.h = FS.h.slice(-600); saveFS(); f7load(u.unit).catch(() => {}); }
-    el.dataset.d = 1; el.querySelector('.tqn').textContent = tqTxt(tqCnt([el.dataset.id])); relayout(); return;
+    if (u.fast && !el.dataset.d) { const S = (FS.seen[u.unit] = FS.seen[u.unit] || {}); S[el.dataset.q] = (S[el.dataset.q] || 0) + 1; tqSay(u, el.dataset.q, ok); FS.h.push([el.dataset.id, ok ? 1 : 0, Math.floor(Date.now() / 1000)]); if (FS.h.length > 600) FS.h = FS.h.slice(-600); saveFS(); f7load(u.unit).catch(() => {}); }
+    el.dataset.d = 1; el.querySelector('.tqn').textContent = tqHead(el.dataset.id); tqEnd(el); relayout(); return;
   }
   if ((b = e.target.closest('[data-tnx]'))) { const el = b.closest('.nl10'), id = el.dataset.id; tenDraw(el, id); relayout(); const o = el.querySelector('[data-tn]'); if (o) o.focus({ preventScroll: true }); const y = el.getBoundingClientRect().top; if (y < 50) window.scrollBy({ top: y - 60 }); }
 });
@@ -23825,7 +23829,7 @@ DEMOS.ten = { t: '小問', h: '<div class="tnb"></div>', run(el) {
 } };
 
 /* ---------- v3.7 評量區新版：只有帶 fast 的單元（有 10 秒題庫）使用 ---------- */
-const FS = (() => { const s = store.get('fb-v37', null), o = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {}); return { set: o(o(s).set), best: o(o(s).best), seen: o(o(s).seen), past: o(o(s).past), h: Array.isArray(o(s).h) ? o(s).h : [] }; })();
+const FS = (() => { const s = store.get('fb-v37', null), o = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {}); return { set: o(o(s).set), best: o(o(s).best), seen: o(o(s).seen), past: o(o(s).past), ok: o(o(s).ok), h: Array.isArray(o(s).h) ? o(s).h : [] }; })();
 const saveFS = () => store.set('fb-v37', FS), FB = {};
 let F7 = null, P7 = {}, P7o = {}, _f7t = 0, _f7o = false, F7TOP = true;
 const F7L = ['', '暖身', '標準', '魔王'], F7T = { 選: '選公式', 混: '容易搞混', 算: '心算', 補: '補公式', 抓: '抓錯', 比: '不算，比大小', 合: '合理嗎', 改: '改一個字', 類: '找出不同類', 圖: '看圖秒答', 陷: '直覺陷阱', 缺: '還缺什麼', 想: '想一想' };
@@ -23840,7 +23844,7 @@ function f7range(u) {
 }
 const f7time = s => (s >= 60 ? `${Math.floor(s / 60)} 分 ${s % 60} 秒` : `${s} 秒`), f7go = h => { try { history.replaceState(null, '', '#' + h); } catch (e) {} _hash = location.hash; };
 const f7sec = id => `<a class="qrev" href="#${id}">${pnum(BYID[id])} ${titleEq(BYID[id].p.title)}</a>`;
-function f7load(un) { return FB[un] ? Promise.resolve(FB[un]) : fetch(`quiz/t${String(un).padStart(2, '0')}.json`).then(r => { if (!r.ok) throw new Error('fast'); return r.json(); }).then(d => (FB[un] = { fast: d.fast.map((q, i) => ({ i: `${q[0]}#${q[7]}`, p: q[0], ti: BYID[q[0]].ti, l: q[1], k: q[2], q: q[3], o: q[4], a: q[5], w: q[6], f: q[8], n: q[9] })), past: d.past })); }
+function f7load(un) { return FB[un] ? Promise.resolve(FB[un]) : fetch(`quiz/t${String(un).padStart(2, '0')}.json`).then(r => { if (!r.ok) throw new Error('fast'); return r.json(); }).then(d => (FB[un] = { fast: d.fast.map((q, i) => ({ i: `${q[0]}#${q[7]}`, p: q[0], ti: BYID[q[0]].ti, l: q[1], k: q[2], q: q[3], o: q[4], a: q[5], w: q[6], f: q[8], n: q[9] })).filter(q => !tqNo(q.i)), past: d.past })); }
 /* 最近錯得多的節：每節看最近 5 題 */
 function f7weak(u) {
   const P = {}; [...QR.h, ...FS.h].sort((a, b) => a[2] - b[2]).forEach(e => { const id = resolveId(e[0].split('#')[0]), x = BYID[id]; if (x && x.u === u) (P[id] = P[id] || []).push(e[1]); }); if (!Object.keys(P).length) return '';
@@ -23939,7 +23943,7 @@ function fast7(u) {
   relayout(); if (sh) { const n = app.querySelector('[data-f7="next"]'); n.focus({ preventScroll: true }); const y = n.getBoundingClientRect().bottom - innerHeight + 16; if (y > 0) window.scrollBy(0, y); } else { F7.t0 = Date.now(); _f7t = setInterval(f7tick, 200); }
 }
 function f7ans(u, i) {
-  if (F7.a >= 0 || !F7.q) return; F7.a = i; { const S = (FS.seen[u.unit] = FS.seen[u.unit] || {}); S[F7.q.i] = (S[F7.q.i] || 0) + 1; } FS.h.push([F7.q.p, i === F7.q.a ? 1 : 0, Math.floor(Date.now() / 1000)]); if (FS.h.length > 600) FS.h = FS.h.slice(-600); saveFS(); F7.msg = ''; if (Date.now() - F7.t0 > 10000) F7.late = true;
+  if (F7.a >= 0 || !F7.q) return; F7.a = i; { const S = (FS.seen[u.unit] = FS.seen[u.unit] || {}); S[F7.q.i] = (S[F7.q.i] || 0) + 1; tqSay(u, F7.q.i, i === F7.q.a); } FS.h.push([F7.q.p, i === F7.q.a ? 1 : 0, Math.floor(Date.now() / 1000)]); if (FS.h.length > 600) FS.h = FS.h.slice(-600); saveFS(); F7.msg = ''; if (Date.now() - F7.t0 > 10000) F7.late = true;
   if (i === F7.q.a) { F7.ok++; F7.run++; F7.up++; if (!F7.late) F7.fast++; F7.max = Math.max(F7.max, F7.run); if (F7.up >= 3 && F7.L < 3) { F7.L++; F7.up = 0; F7.msg = `連對 3 題，下一題是${F7L[F7.L]}題。`; } }
   else { F7.bad.push(F7.q); F7.run = F7.up = 0; F7.L = Math.max(1, F7.L - 1); if (F7.m === 's') F7.end = true; }
   if (F7.m === 'r' && F7.n >= F7.tot) F7.end = true; if (F7.end) F7.msg = ''; fast7(u);
@@ -24045,7 +24049,7 @@ KBD.set(0); /* 以前開過的也關掉；改數字時的數字鍵照舊 */
 /* ===== v5.1 tq51：先出沒作答過的題目，沒作答的也輪流出；都作答過一輪就隨機（只避開上次那題）。FS.seen[單元][題號]＝作答過幾次；fb-tenq＝每一處最近出過的題 ===== */
 const TQL = (() => { const o = store.get('fb-tenq', null); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; })(), tqRe = k => (Array.isArray(TQL[k]) ? TQL[k] : TQL[k] ? [TQL[k]] : []), tqLast = (k, v) => { TQL[k] = [...tqRe(k).filter(q => q !== v), v].slice(-250); store.set('fb-tenq', TQL); };
 try { localStorage.removeItem('fb-ten'); } catch (e) {}
-const tqSeen = u => FS.seen[u.unit] || {}, tqIds = id => Array.from({ length: tenN(id) }, (_, k) => `${id}#${k}`);
+const tqSeen = u => FS.seen[u.unit] || {}, tqNo = q => { const [i, k] = q.split('#'), N = BYID[i].u.tno; return !!(N && N[i] && N[i].includes(+k)); }, tqIds = id => Array.from({ length: tenN(id) }, (_, k) => `${id}#${k}`).filter(q => !tqNo(q));
 const tqCnt = L => { let a = 0, n = 0; L.forEach(id => { const S = tqSeen(BYID[id].u); tqIds(id).forEach(q => { n++; if (S[q]) a++; }); }); return [a, n - a]; };
 const tqTxt = ([a, b]) => `已作答 ${a} 題・未作答 ${b} 題`;
 function tqBest(L, S, key, id = q => q) {
@@ -24053,15 +24057,15 @@ function tqBest(L, S, key, id = q => q) {
   if (!U.length) return no(L); const N = U.filter(q => !R.includes(id(q))); if (N.length) return N; const k = U.length > 1 ? U.filter(q => id(q) !== last) : U; return [k.reduce((a, q) => (R.indexOf(id(q)) < R.indexOf(id(a)) ? q : a))]; /* 沒作答的都出過了：從最久以前出的開始 */
 }
 function tenDraw(el, id, qid) {
-  const x = BYID[id], fs = x.u.fast, rnd = L => L[Math.floor(Math.random() * L.length)], P = tenPool(id), emb = () => rnd(tqBest(P.map(q => q.id), tqSeen(x.u), id)); el.dataset.id = id; el.dataset.d = '';
-  const hd = () => `<p class="nlt"><span>10 秒小問題</span><small class="tqn">${tqTxt(tqCnt([id]))}</small></p>`;
-  if (!qid) qid = rnd(tqBest(fs ? tqIds(id) : P.map(q => q.id), tqSeen(x.u), id)); let q = P.find(z => z.id === qid);
+  const x = BYID[id], fs = x.u.fast, rnd = L => L[Math.floor(Math.random() * L.length)], P = tenPool(id), emb = () => rnd(tqPage(P.map(q => q.id), x)); el.dataset.id = id; el.dataset.d = '';
+  const hd = () => `<p class="nlt"><span>10 秒小問題</span><small class="tqn">${tqHead(id)}</small></p>`;
+  if (!qid) qid = rnd(tqPage(fs ? tqIds(id) : P.map(q => q.id), x)); let q = P.find(z => z.id === qid);
   if (!q && fs && !FB[x.u.unit]) {
     el.innerHTML = hd() + '<p class="tqw">題目載入中…</p>'; const go = z => { if (el.isConnected && el.dataset.id === id) { tenDraw(el, id, z); relayout(); } };
     f7load(x.u.unit).then(() => go(qid)).catch(() => go(emb())); return;
   }
   if (!q) q = P.find(z => z.id === emb()); el.dataset.q = q.id; tqLast(id, q.id);
-  el.innerHTML = hd() + `<p>${inline(q.q)}</p>${q.f ? `<figure class="figure"><div class="fgv">${cleanSvg(q.f)}</div></figure>` : ''}<div class="nlo">${tenOpt(q.o)}</div><p class="sr" aria-live="polite"></p><div class="tnr" hidden><button type="button" class="sbtn" data-tnx="1">下一題</button></div>`;
+  el.innerHTML = hd() + `<p>${inline(q.q)}</p>${q.f ? `<figure class="figure"><div class="fgv">${cleanSvg(q.f)}</div></figure>` : ''}<div class="nlo">${tenOpt(q.o)}</div><p class="sr" aria-live="polite"></p><p class="tqd" role="status" hidden></p><div class="tnr" hidden><button type="button" class="sbtn" data-tnx="1">下一題</button></div>`;
 }
 const tqIn = u => { const on = f7in(u); return u.topics.flatMap((t, ti) => t.pages.filter(p => p.ten && on(ti, p)).map(p => p.id)); };
 /* 評量裡的 10 秒小問題：點進去就是題目。回來時接著玩，但換一題；從結果頁去看某一節再回來，結果還在 */
@@ -24203,6 +24207,34 @@ const nkUp = e => {
 };
 let nkClk = 0; document.addEventListener('click', e => { if (e.isTrusted) { nkClk = 1; setTimeout(() => { nkClk = 0; }, 60); } }, true); /* 瀏覽器自己有送點擊時，不重複按 */
 document.addEventListener('pointerup', nkUp, true); document.addEventListener('pointercancel', nkUp, true);
+
+
+/* ===== v5.8 tq55：FS.ok[單元][題號]＝第一下就選對過。全部答對，下次進來小問題收進「練習」 ===== */
+const tqOk = u => FS.ok[u.unit] || {}, tqBad = id => { const K = tqOk(BYID[id].u); return tqIds(id).filter(q => !K[q]).length; }, tqDone = id => !!BYID[id].u.fast && !tqBad(id);
+const tqSay = (u, q, ok) => { if (ok) (FS.ok[u.unit] = FS.ok[u.unit] || {})[q] = 1; };
+const tqHead = id => { const c = tqCnt([id]), w = tqBad(id); return !BYID[id].u.fast || c[1] ? tqTxt(c) : w ? `已作答 ${c[0]} 題・${w} 題還沒答對` : `${c[0]} 題全部答對`; };
+/* 這一節要出哪一題：沒作答過的 → 還沒答對的 → 全部答對後隨機 */
+function tqPage(L, x) {
+  const id = x.p.id, S = tqSeen(x.u), K = tqOk(x.u); if (!x.u.fast || L.some(q => !S[q])) return tqBest(L, S, id);
+  const R = tqRe(id), last = R[R.length - 1], W = L.filter(q => !K[q] && q !== last), O = L.filter(q => q !== last); return W.length ? W : O.length ? O : L;
+}
+function tqEnd(el) { /* 全部作答過以後，框裡多一句話 */
+  const id = el.dataset.id, m = el.querySelector('.tqd'); if (!m || !BYID[id].u.fast || el.closest('.slp')) return; const [a, b] = tqCnt([id]), w = tqBad(id); if (b) return;
+  m.textContent = w ? `${a} 題都做完了，還有 ${w} 題沒答對。\n全部答對，就會收進下面的「練習」。` : `${a} 題全部答對！\n下次進來，題目會收在下面的「練習」，考前再拿出來做。`; m.classList.toggle('ok', !w); m.hidden = false;
+}
+{ const f0 = slimPage; slimPage = function (x) {
+  f0.apply(this, arguments); if (!SLX || !x.p.ten || !tqDone(x.p.id)) return; const e = app.querySelector('.sheet .nl10'), q = $('slp-q'); if (!e || !q) return;
+  q.appendChild(e); const n = app.querySelector('[data-slp="q"] span'); if (n) n.insertAdjacentHTML('beforeend', '<span class="tq55p">＋小問題</span>');
+}; }
+
+
+/* ===== 練習：同一題，越問越深（p.lad＝題幹）===== */
+{ const f0 = slimPage; slimPage = function (x) {
+  f0.apply(this, arguments); const q = $('slp-q'); if (!SLX || !x.p.lad || !q) return;
+  const L = [...q.querySelectorAll('.slq')].slice(0, 3); L[0].insertAdjacentHTML('beforebegin', `<div class="ldh"><p class="ldt">同一題，越問越深</p><p>${inline(x.p.lad)}</p></div>`);
+  L.forEach((e, i) => { e.classList.add('lds'); const n = e.querySelector('.exn'), v = e.querySelector('.exlv'); n.textContent = `第 ${i + 1} 步`; n.className = 'ldn'; if (i === 2) { v.textContent = x.u.unit > 15 ? '分科程度' : '學測程度'; v.className = 'exlv lv2'; n.after(v); } else v.remove(); });
+  $('slp-m') && $('slp-m').querySelectorAll('.exn').forEach((e, i) => { e.textContent = `題目${i + 1}.`; });
+}; }
 
 (async function start() {
   try { const r = await fetch('data.json'); BASE = await r.json(); }
