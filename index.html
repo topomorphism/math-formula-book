@@ -1789,7 +1789,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="hside">
       <div class="hband">
-        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v6.9</small></h1><p class="stat" id="stat"></p></header>
+        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v7.0</small></h1><p class="stat" id="stat"></p></header>
         <div class="srow"><label class="sr" for="q">搜尋公式</label>
         <input id="q" type="search" placeholder="搜尋公式，例如：海龍" autocomplete="off" value="${esc(ui.q)}">
         <button class="chip favchip" type="button" data-act="fav" aria-pressed="${ui.onlyFav}">${favIcon(ui.onlyFav)}<span>收藏</span></button></div>
@@ -23671,7 +23671,9 @@ function slimPage(x) {
   if (rest.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'slmo'; b.dataset.slm = '1'; b.textContent = `再看 ${rest.length} 題`; const w = mk('slrest'); w.hidden = !slMore; b.hidden = slMore; rest.forEach(q => w.appendChild(q)); pan.q.append(b, w); }
   if (x.u.fast && x.p.more) { const R = x.p.more.filter(m => !/學測|分科|指考/.test(m[0])); if (R.length) { const b = document.createElement('button'), w = mk('slrest', R.map(([, q, s]) => `<div class="slq"><p>${inline(q)}</p><details class="sla"><summary>看解答</summary>${s.map(l => `<p>${inline(l)}</p>`).join('')}</details></div>`).join('')); b.type = 'button'; b.className = 'slmo'; b.dataset.slm = '1'; b.textContent = `再看 ${R.length} 題`; w.hidden = true; pan.q.append(b, w); } }
   qz.forEach(e => pan.q.appendChild(e));
-  if (L[3].length) pan.m.append(h('進階題'), ...L[3]);
+  (x.p.s3 || []).forEach(i => { const t = L[3][i] && L[3][i].querySelector('.exlv'); if (t) { t.textContent = '標準'; t.classList.replace('lv3', 'lv2'); } });
+  if (x.p.s3) L[3] = [...L[3].filter((e, i) => x.p.s3.includes(i)), ...L[3].filter((e, i) => !x.p.s3.includes(i))];
+  if (L[3].length) pan.m.append(h(x.p.s3 ? '更多題目' : '進階題'), ...L[3]);
   dem.forEach(e => pan.d.appendChild(e));
   if (ad) { const w = document.createElement('div'); w.className = 'dpi'; [...pan.m.childNodes].forEach(n => w.appendChild(n)); if (w.children.length) M.appendChild(w); }
   const T = [['q', '練習'], ['d', '看動態'], ['m', '加深']].filter(([k]) => pan[k].children.length), bar = mk('slb', T.map(([k, n]) => `<button type="button" data-slp="${k}" aria-expanded="false" aria-controls="slp-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${SLI[k]}</svg><span>${n}</span></button>`).join(''));
@@ -24267,6 +24269,14 @@ function tqEnd(el) { /* 全部作答過以後，框裡多一句話 */
   new MutationObserver(() => requestAnimationFrame(again)).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
   document.body ? start() : addEventListener('DOMContentLoaded', start); }
 
+/* ===== 互動文字裡的根號和內文一樣 ===== */
+{ const RS = '.demo .dttx, .demo .chip, .demo .deq, .demo .dk, .demo .dl', SUP = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4 };
+  const fix = el => { const t = el.textContent; if (!t.includes('√') || el.querySelector('.katex')) return; let o = '', b = '', i = 0;
+    while (i < t.length) { if (t[i] !== '√') { b += t[i++]; continue; } let q = '', j = i + 1; if (t[j] === '(') { let n = 0, k = j; do { n += t[k] === '(' ? 1 : t[k] === ')' ? -1 : 0; k++; } while (n && k < t.length); q = t.slice(j + 1, k - 1); j = k; } else { const m = /^(\d+|[a-zA-Z])/.exec(t.slice(j)); q = m ? m[0] : ''; j += q.length; }
+      if (!q) { b += t[i++]; continue; } o += svgEq(b) + katex.renderToString('\\sqrt{' + q.replace(/[⁰¹²³⁴]/g, c => '^' + SUP[c]).replace(/−/g, '-') + '}', { throwOnError: false }); b = ''; i = j; }
+    el.innerHTML = o + svgEq(b); };
+  const run = r => { if (r.matches && r.matches(RS)) fix(r); r.querySelectorAll(RS).forEach(fix); };
+  new MutationObserver(M => { const S = new Set(); M.forEach(m => { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && m.addedNodes.length) S.add(t.closest('.dttx, .chip, .deq, .dk, .dl') || t); }); S.forEach(e => { if (e.isConnected && e.textContent.includes('√')) run(e); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
 (async function start() {
   try { const r = await fetch('data.json'); BASE = await r.json(); }
   catch (e) { app.innerHTML = '<p class="empty">內容載入失敗，請重新整理頁面。</p>'; return; }
