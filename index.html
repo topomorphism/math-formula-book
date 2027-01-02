@@ -1273,7 +1273,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let BASE = [], PAGES = [], BYID = {}, OV = {"u05-t5-p3":{"s":0,"nc":false,"t":["加深"],"v":2},"u05-t5-p5":{"s":1,"nc":false,"t":[],"v":2},"u06-t4-p2":{"s":2,"nc":false,"t":["數B"],"v":0},"u09-t10-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t2-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t3-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u09-t6-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t7-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t8-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t9-p1":{"s":2,"nc":false,"t":["數B"],"v":0},"u10-t4-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u10-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u10-t7-p2":{"s":1,"nc":false,"t":["數A"],"v":0},"u10-t7-p5":{"s":1,"nc":false,"t":["數B"],"v":0},"u11-t6-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u11-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u11-t7-p2":{"s":1,"nc":false,"t":["數A"],"v":0},"u11-t8-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t2-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t3-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t4-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t4-p2":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t4-p4":{"s":2,"nc":false,"t":["數A"],"v":0},"u12-t5-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t6-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u12-t8-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t1-p2":{"s":3,"nc":false,"t":["數A"],"v":0},"u13-t1-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u13-t1-p4":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t2-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u13-t3-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t4-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t5-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t6-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t6-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t1-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t2-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t7-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u14-t7-p4":{"s":3,"nc":false,"t":["數A"],"v":0},"u14-t7-p5":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t8-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u15-t1-p1":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t2-p1":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t2-p3":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t2-p4":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t3-p1":{"s":2,"nc":false,"t":["數B"],"v":0},"u15-t3-p2":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t3-p3":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t4-p2":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t4-p3":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t5-p1":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t5-p2":{"s":1,"nc":false,"t":["數B"],"v":0},"u16-t1-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u16-t1-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u16-t1-p4":{"s":2,"nc":false,"t":["數甲"],"v":0},"u16-t2-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u16-t3-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u17-t1-p4":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t1-p1":{"s":2,"nc":false,"t":[],"v":0},"u18-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t3-p3":{"s":2,"nc":false,"t":["數甲"],"v":0},"u19-t5-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u19-t6-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u20-t1-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u21-t2-p2":{"s":1,"nc":false,"t":["數乙"],"v":0},"u21-t4-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u21-t4-p3":{"s":2,"nc":false,"t":["數甲"],"v":0},"u22-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t1-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t1-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t2-p1":{"s":3,"nc":false,"t":["數甲"],"v":0},"u23-t2-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t2-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t3-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u24-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t3-p3":{"s":3,"nc":false,"t":["數甲"],"v":0},"u24-t4-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t4-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u25-t1-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u25-t2-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u25-t2-p2":{"s":3,"nc":false,"t":["數乙"],"v":0},"u25-t3-p1":{"s":2,"nc":false,"t":["數乙"],"v":0}};
+let BASE = [], PAGES = [], BYID = {}, OV = {"u01-t3-p1":{"s":2,"nc":false,"t":[],"v":2},"u02-t7-p1":{"s":2,"nc":false,"t":[],"v":2,"h":"點與圓、圓與圓"},"u03-t8-p1":{"s":2,"nc":false,"t":["打底"],"v":2,"h":"判別式與公式解"},"u05-t5-p3":{"s":0,"nc":false,"t":["加深"],"v":2},"u05-t5-p5":{"s":1,"nc":false,"t":[],"v":2},"u06-t4-p2":{"s":2,"nc":false,"t":["數B"],"v":0},"u08-t1-p1":{"s":3,"nc":false,"t":[],"v":2,"h":"銳角三角比"},"u08-t3-p1":{"s":2,"nc":false,"t":[],"v":2,"h":"單位圓與正負性"},"u09-t10-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t2-p1":{"s":3,"nc":false,"t":[],"v":2,"h":"正餘弦函數圖形"},"u09-t2-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t3-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u09-t4-p3":{"s":3,"nc":false,"t":[],"v":2,"h":"三角函數平移伸縮"},"u09-t6-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t7-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u09-t8-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u09-t9-p1":{"s":2,"nc":false,"t":["數B"],"v":0},"u10-t1-p2":{"s":2,"nc":false,"t":["打底"],"v":2,"h":"指數律"},"u10-t4-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u10-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u10-t7-p2":{"s":1,"nc":false,"t":["數A"],"v":0},"u10-t7-p5":{"s":1,"nc":false,"t":["數B"],"v":2,"h":"連續複利與e"},"u11-t6-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u11-t7-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u11-t7-p2":{"s":1,"nc":false,"t":["數A"],"v":0},"u11-t8-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t2-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t3-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t4-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t4-p2":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t4-p4":{"s":2,"nc":false,"t":["數A"],"v":0},"u12-t5-p1":{"s":1,"nc":false,"t":["數A"],"v":0},"u12-t6-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u12-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u12-t8-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t1-p2":{"s":3,"nc":false,"t":["數A"],"v":0},"u13-t1-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u13-t1-p4":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t2-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u13-t3-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t4-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t5-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t6-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t6-p2":{"s":2,"nc":false,"t":["數A"],"v":0},"u13-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t1-p3":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t2-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t7-p1":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t7-p3":{"s":1,"nc":false,"t":["數A"],"v":0},"u14-t7-p4":{"s":3,"nc":false,"t":["數A"],"v":0},"u14-t7-p5":{"s":2,"nc":false,"t":["數A"],"v":0},"u14-t8-p1":{"s":3,"nc":false,"t":["數A"],"v":0},"u15-t1-p1":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t2-p1":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t2-p3":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t2-p4":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t3-p1":{"s":2,"nc":false,"t":["數B"],"v":0},"u15-t3-p2":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t3-p3":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t4-p2":{"s":3,"nc":false,"t":["數B"],"v":0},"u15-t4-p3":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t5-p1":{"s":1,"nc":false,"t":["數B"],"v":0},"u15-t5-p2":{"s":1,"nc":false,"t":["數B"],"v":0},"u16-t1-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u16-t1-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u16-t1-p4":{"s":2,"nc":false,"t":["數甲"],"v":0},"u16-t2-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u16-t3-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u17-t1-p4":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t1-p1":{"s":2,"nc":false,"t":[],"v":0},"u18-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u18-t3-p3":{"s":2,"nc":false,"t":["數甲"],"v":0},"u19-t5-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u19-t6-p1":{"s":1,"nc":false,"t":["數甲"],"v":0},"u20-t1-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u21-t2-p2":{"s":1,"nc":false,"t":["數乙"],"v":0},"u21-t4-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u21-t4-p3":{"s":2,"nc":false,"t":["數甲"],"v":0},"u22-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t1-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t1-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t2-p1":{"s":3,"nc":false,"t":["數甲"],"v":0},"u23-t2-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t2-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u23-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u23-t3-p3":{"s":1,"nc":false,"t":["數甲"],"v":0},"u24-t3-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t3-p2":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t3-p3":{"s":3,"nc":false,"t":["數甲"],"v":0},"u24-t4-p1":{"s":2,"nc":false,"t":["數甲"],"v":0},"u24-t4-p2":{"s":1,"nc":false,"t":["數甲"],"v":0},"u25-t1-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u25-t2-p1":{"s":2,"nc":false,"t":["數乙"],"v":0},"u25-t2-p2":{"s":3,"nc":false,"t":["數乙"],"v":0},"u25-t3-p1":{"s":2,"nc":false,"t":["數乙"],"v":0}};
 let favSet = new Set(store.get('fb-fav', []));
 let dbRef = null, favCol = null, isOwner = false;
 let ui = { q: '', onlyFav: false, tag: '', open: 0, grade: Number(store.get('fb-grade', 1)) || 1 };
@@ -1534,7 +1534,7 @@ function xrefFind(name, before) {
   if (typeof BASE === 'undefined' || !BASE.length) return null;
   const key = String(name).replace(/\s+/g, ''), m = before.match(/第\s*(\d+)\s*單元[^〈]*$/), n = m ? Number(m[1]) : CURU;
   const u = BASE.find(q => q.unit === n); if (!u) return null;
-  for (const t of u.topics) for (const p of t.pages) if (String(p.title).replace(/\s+/g, '') === key) return p.id;
+  for (const t of u.topics) for (const p of t.pages) if (String(p.title).replace(/\s+/g, '') === key || String(p.t0).replace(/\s+/g, '') === key) return p.id;
   return null;
 }
 function noteLine(raw) {
@@ -1718,7 +1718,7 @@ const tagPills = p => { dpHead(p); return tagsOf(p).filter(k => k !== '加深').
 const ncPill = p => { const x = BYID[p.id], U = x && curId === null && !(ui.q || ui.tag || ui.onlyFav) ? tagUp(x) : new Set(); return pls(tagsOf(p).filter(k => !U.has(k))); };
 const tpPill = t => { const U = new Set(tagU(BYID[t.pages[0].id].u)); return (t.gy ? ` <span class="pls"><span class="pill">${t.gy}</span></span>` : '') + pls(tagAll(t.pages).filter(k => !U.has(k))); };
 const unPill = u => tagU(u).map(pillOf).join('');
-function tagAdv() { PAGES.forEach(x => { x.p.adv = tagsOf(x.p).includes('加深') ? 1 : 0; }); }
+function tagAdv() { PAGES.forEach(x => { x.p.adv = tagsOf(x.p).includes('加深') ? 1 : 0; }); ttlPut(); }
 function tagInit() { PAGES.forEach(x => { if (!TAGP[x.p.id]) TAGP[x.p.id] = [...(x.p.adv ? ['加深'] : []), ...(x.p.bs ? ['打底'] : []), ...['unit-' + x.u.unit, x.t.id, x.p.id].flatMap(k => TAGS0[k] || [])]; }); tagAdv(); }
 const xmPill = p => (p.f ? `<span class="xm${p.f > 2 ? ' xmh' : ''}">近五年${p.fk || '學測'} ${p.f} 次</span>` : p.mk ? '<span class="xm">模擬考常出</span>' : '');
 const starsHtml = n => n ? `<span class="stars" role="img" aria-label="重要性 ${n} 顆星">${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span></span>` : '';
@@ -1810,7 +1810,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="hside">
       <div class="hband">
-        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v8.5</small></h1><p class="stat" id="stat"></p></header>
+        <header class="top"><h1>高中數學<br>公式小書<small class="ver">v8.6</small></h1><p class="stat" id="stat"></p></header>
         <div class="srow"><label class="sr" for="q">搜尋公式</label>
         <input id="q" type="search" placeholder="搜尋公式，例如：海龍" autocomplete="off" value="${esc(ui.q)}">
         <button class="chip favchip" type="button" data-act="fav" aria-pressed="${ui.onlyFav}">${favIcon(ui.onlyFav)}<span>收藏</span></button></div>
@@ -1946,7 +1946,7 @@ function renderMeta() { { const x0 = BYID[curId]; if (x0 && SL(x0.p)) { slimMeta
   const el = $('meta'); const x = BYID[curId]; if (!el || !x) return;
   const p = x.p, st = starOf(p);
   const starPart = p.intro ? '' : (isOwner
-    ? `<button class="starbtn" type="button" data-act="edit" aria-label="設定星等與標籤">${st ? starsHtml(st) : '未評星'} ✎</button>`.replace('>', '><span>重要性</span>')
+    ? `<button class="starbtn" type="button" data-act="edit" aria-label="設定標題、星等與標籤">${st ? starsHtml(st) : '未評星'} ✎</button>`.replace('>', '><span>重要性</span>')
     : (st ? `<span>重要性 ${starsHtml(st)}</span>` : ''));
   el.innerHTML = `${starPart}${xmPill(p)}${tagPills(p)}${slPill(p)}${app.querySelector('details.exd, details.prf, details.qz, .demo') ? `<button class="expall" type="button" data-act="expall">${allOpen() ? '全部收合' : '全部展開'}</button>` : ''}`;
   const fb = $('favbtn'); if (fb) { const on = favSet.has(p.id); fb.setAttribute('aria-pressed', String(on)); fb.innerHTML = favIcon(on); }
@@ -2616,11 +2616,31 @@ function toggleFav(id) {
 }
 
 /* ---------- star dialog (owner only) ---------- */
+/* 節標題：老師改過的存在 pages/頁代碼 的 h，沒改就用 data.json 的（p.t0）。TED＝能不能改標題，GitHub 版是 0 */
+const TED = 0; let _tdb = 0, TTO = {};
+const ttlOk = h => (typeof h === 'string' ? h.replace(/\s+/g, ' ').trim().slice(0, 40) : '');
+const secT = t => TTO[t] || t;
+function ttlPut() {
+  const C = TED && !_tdb ? store.get('fb-ttl', null) || {} : null, N = {}; TTO = {};
+  PAGES.forEach(x => { const p = x.p, a = p.title; if (p.t0 === undefined) p.t0 = p.title; const h = ttlOk(C ? C[p.id] : (OV[p.id] || {}).h); p.title = h || p.t0; if (a !== p.title) x.hay = null; if (h && h !== p.t0) { N[p.id] = h; TTO[p.t0] = h; } });
+  if (TED && _tdb) store.set('fb-ttl', N);
+  const x = curId && BYID[curId], h = x && !x.p.intro && app.querySelector('.pg h1');
+  if (h && h.dataset.tt !== x.p.title) { h.dataset.tt = x.p.title; h.innerHTML = `<span class="hnum">${pnum(x)}</span>${titleEq(x.p.title)}`; relayout(); }
+}
+/* 手機最窄的那一格（360 寬的目錄）放得下 160px；標題比這寬就會變兩行 */
+function ttlNote() {
+  const e = $('ttin'), n = $('ttnote'); if (!e || !n) return; const h = ttlOk(e.value), p = BYID[DLT.id].p, m = document.createElement('span');
+  m.style.cssText = 'position:fixed;left:-9999px;top:0;white-space:nowrap;font:400 16px var(--font)'; m.innerHTML = titleEq(h || p.t0); document.body.appendChild(m); const w = m.getBoundingClientRect().width; m.remove();
+  n.textContent = w > 161 ? '太長了，手機上會變兩行（大約 10 個字以內才會一行）。' : !h ? `空白會用原本的標題：${p.t0}` : h !== p.t0 ? `原本的標題：${p.t0}` : '目錄、評量、上課模式和各頁的連結會一起改。';
+  $('ttbk').hidden = h === p.t0;
+}
+if (TED) { $('ttin').addEventListener('input', ttlNote); $('ttin').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.target.blur(); } }); $('ttbk').addEventListener('click', () => { $('ttin').value = BYID[DLT.id].p.t0; ttlNote(); }); }
 let dlgSel = 0, DLT = null, DLM = false, DLL = [], DLC = new Set();
 const tagsRef = () => dbRef.doc('pages/tags-list');
 function openDlg() {
   const x = BYID[curId]; if (!isOwner || !x) return; const id = curId; dlgSel = starOf(x.p); DLT = { id }; DLM = false; DLL = TAGL.map(q => [...q]); DLC = new Set(tagSelf(id));
   $('dlgsub').textContent = `${pnum(x)}　${x.p.title}`;
+  if (TED) { $('ttin').value = x.p.title; ttlNote(); }
   dlgTags(); syncDlg(); $('scrim').hidden = false; $('dlg').hidden = false;
   const b = $('dlg').querySelector(`[data-n="${dlgSel}"]`); if (b) b.focus();
 }
@@ -2641,9 +2661,9 @@ function saveDlg() {
   const bad = DLL.some(q => !q[1].trim()) || new Set(DLL.map(q => q[1].trim())).size < DLL.length; if (bad) { toast('標籤名稱不能空白或重複'); return; }
   if ($('tagnew').value.trim()) { tagAdd(); if ($('tagnew').value.trim()) return; }
   const L = DLL.map(q => [q[0], q[1].trim()]), t = L.map(q => q[0]).filter(k => DLC.has(k)), { id } = DLT, chg = JSON.stringify(L) !== JSON.stringify(TAGL);
-  const rec = { s: dlgSel, nc: false, t, v: 2 };
+  const rec = { s: dlgSel, nc: false, t, v: 2 }, th = TED ? ttlOk($('ttin').value) : ''; if (th && th !== BYID[id].p.t0) rec.h = th;
   closeDlg(); if (!dbRef) { toast('目前無法儲存(請先登入)'); return; }
-  const a0 = curId && BYID[curId].p.adv; TAGL = L; if (ui.tag && !L.some(q => q[0] === ui.tag)) ui.tag = ''; OV[id] = rec; tagAdv(); if (curId && a0 !== BYID[curId].p.adv && SL(BYID[curId].p)) renderPage(BYID[curId]); else refreshTags();
+  const a0 = curId && BYID[curId].p.adv; _tdb = 1; TAGL = L; if (ui.tag && !L.some(q => q[0] === ui.tag)) ui.tag = ''; OV[id] = rec; tagAdv(); if (curId && a0 !== BYID[curId].p.adv && SL(BYID[curId].p)) renderPage(BYID[curId]); else refreshTags();
   Promise.all([dbRef.doc('pages/' + id).set(rec), ...(chg ? [tagsRef().set({ L: L.map(([k, n]) => ({ k, n })) })] : [])]).then(() => toast('已儲存')).catch(e => toast('儲存失敗(' + ((e && e.code) || '未知錯誤') + ')'));
 }
 /* 標籤變了：目錄重畫（留在原來的位置），其他頁只更新標籤 */
@@ -2760,8 +2780,8 @@ async function initDb() {
     d.collection('pages').onSnapshot(snap => {
       const o = {};
       let tl = null;
-      snap.docs.forEach(s => { if (!s.exists) return; const v = s.data() || {}; if (s.id === 'tags-list') { tl = v.L; return; } o[s.id] = { s: Math.max(0, Math.min(3, Number(v.s) || 0)), nc: !!v.nc, t: Array.isArray(v.t) ? v.t.filter(k => typeof k === 'string') : (v.nc ? ['補充'] : []), v: v.v === 2 ? 2 : 0 }; });
-      TAGL = Array.isArray(tl) && tl.length ? tl.filter(q => q && typeof q.k === 'string' && typeof q.n === 'string').map(q => [q.k, q.n]).filter(q => q[0] !== '補充') : TAG0; OV = o; tagAdv(); refreshTags();
+      snap.docs.forEach(s => { if (!s.exists) return; const v = s.data() || {}; if (s.id === 'tags-list') { tl = v.L; return; } o[s.id] = { s: Math.max(0, Math.min(3, Number(v.s) || 0)), nc: !!v.nc, t: Array.isArray(v.t) ? v.t.filter(k => typeof k === 'string') : (v.nc ? ['補充'] : []), v: v.v === 2 ? 2 : 0, h: ttlOk(v.h) }; });
+      TAGL = Array.isArray(tl) && tl.length ? tl.filter(q => q && typeof q.k === 'string' && typeof q.n === 'string').map(q => [q.k, q.n]).filter(q => q[0] !== '補充') : TAG0; OV = o; _tdb = 1; tagAdv(); refreshTags();
     }, () => {});
     if (u) {
       let uid = null; try { uid = await u.id(); } catch (e) {}
@@ -9063,9 +9083,9 @@ function renderLec(L, at) {
   const s0 = L.segs[0], u = s0.x.u; curId = null; CURU = u.unit; setGrade(gradeOf(u)); ui.open = u.unit;
   app.innerHTML = `<nav class="bar"><a href="#home">← 目錄</a><span class="pno"></span>${fzBox()}${tSwitch('講義', L.id, at)}</nav>
     <header class="top"><h1><span class="hnum">${u.unit}-${s0.x.ti + 1}</span>${esc(L.title)}</h1></header>
-    <div class="sumjump">${L.secs.map(([t, i], k) => `<button class="chip" type="button" data-t="lsec" data-k="${k}" aria-pressed="false">第 ${k + 1} 節 ${titleEq(t)}</button>`).join('')}</div>
+    <div class="sumjump">${L.secs.map(([t, i], k) => `<button class="chip" type="button" data-t="lsec" data-k="${k}" aria-pressed="false">第 ${k + 1} 節 ${titleEq(secT(t))}</button>`).join('')}</div>
     <div class="lset">${LSET.map(([k, n]) => `<button class="chip${k === 'tips' ? ' own' : ''}" type="button" data-t="lset" data-k="${k}">${n}</button>`).join('')}</div>` +
-    L.segs.map(s => (L.secs[s.sec][1] === s.i ? `<h2 class="lch" data-sec="${s.sec}">第 ${s.sec + 1} 節　${titleEq(L.secs[s.sec][0])}</h2>` : '') + `<section class="lcs k-${TKIND[s.k]}${s.L ? ' two' : ''}${tDemo(s) ? ' dm' : ''}${s.z ? ' lqz' : ''}${s.may ? ' may' : ''}" id="lcs-${s.i}" data-sec="${s.sec}" data-z="${s.i}">${lecCard(s)}</section>`).join('') + `<p class="lnx"><button type="button" class="qbtn" data-t="lsec" data-k="+">下一節 →</button></p><div id="lkb" role="toolbar" aria-label="手寫工具"></div>`;
+    L.segs.map(s => (L.secs[s.sec][1] === s.i ? `<h2 class="lch" data-sec="${s.sec}">第 ${s.sec + 1} 節　${titleEq(secT(L.secs[s.sec][0]))}</h2>` : '') + `<section class="lcs k-${TKIND[s.k]}${s.L ? ' two' : ''}${tDemo(s) ? ' dm' : ''}${s.z ? ' lqz' : ''}${s.may ? ' may' : ''}" id="lcs-${s.i}" data-sec="${s.sec}" data-z="${s.i}">${lecCard(s)}</section>`).join('') + `<p class="lnx"><button type="button" class="qbtn" data-t="lsec" data-k="+">下一節 →</button></p><div id="lkb" role="toolbar" aria-label="手寫工具"></div>`;
   lecSec(L.segs[at].sec); lecCls(); lecMount(app); lkBar(); relayout();
   const go = () => { const e = $('lcs-' + at); if (e && at) e.scrollIntoView({ block: 'start' }); }; go(); setTimeout(go, 200);
 }
@@ -9093,7 +9113,7 @@ function tHead() {
 const TIC = { undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12h-2', redo: 'M15 7l5 5-5 5M20 12H10a6 6 0 0 0 0 12h2', clr: 'M20.500 3L13 12.500M9.500 10.500l6.500 5.500-4 7-9-7.500c3-.5 5-2.500 6.500-5zM6.500 18.500l2.500-3M9.500 21l2-3.500' };
 function tMenu() { // 這個主題的全部卡片
   const M = $('tv').querySelector('.tvm'), s = T.L.segs[T.i]; M.hidden = !T.menu; if (!T.menu) { M.innerHTML = ''; return; }
-  M.innerHTML = `<div class="tmh"><button type="button" data-t="must" data-v="0" aria-pressed="${!T.must}">${SLX ? '重點＋加深' : '全部都上'}</button><button type="button" data-t="must" data-v="1" aria-pressed="${T.must}">${SLX ? '只上重點' : '只上必講'}</button><span>${SLX ? '淡色是加深：進階、應用、素養、證明、補充' : '淡色是可跳過的，仍可直接點開'}</span><button type="button" data-t="menu" aria-label="關閉">✕</button></div><div class="tmg" style="--n:${Math.max(2, Math.min(4, T.L.secs.length))}">${T.L.secs.map(([t], k) => `<div><h3><span>${k + 1}　${titleEq(t)}</span></h3>${T.L.segs.filter(q => q.sec === k).map(q => `<button type="button" class="k-${TKIND[q.k]}${q.may ? ' may' : ''}" data-t="to" data-i="${q.i}" aria-current="${q === s}"><b class="tk">${q.k}</b><span>${tT(q.t)}</span></button>`).join('')}</div>`).join('')}</div>`; const c = M.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({ block: 'nearest' });
+  M.innerHTML = `<div class="tmh"><button type="button" data-t="must" data-v="0" aria-pressed="${!T.must}">${SLX ? '重點＋加深' : '全部都上'}</button><button type="button" data-t="must" data-v="1" aria-pressed="${T.must}">${SLX ? '只上重點' : '只上必講'}</button><span>${SLX ? '淡色是加深：進階、應用、素養、證明、補充' : '淡色是可跳過的，仍可直接點開'}</span><button type="button" data-t="menu" aria-label="關閉">✕</button></div><div class="tmg" style="--n:${Math.max(2, Math.min(4, T.L.secs.length))}">${T.L.secs.map(([t], k) => `<div><h3><span>${k + 1}　${titleEq(secT(t))}</span></h3>${T.L.segs.filter(q => q.sec === k).map(q => `<button type="button" class="k-${TKIND[q.k]}${q.may ? ' may' : ''}" data-t="to" data-i="${q.i}" aria-current="${q === s}"><b class="tk">${q.k}</b><span>${tT(q.t)}</span></button>`).join('')}</div>`).join('')}</div>`; const c = M.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({ block: 'nearest' });
 }
 const tSee = i => { const q = T.L.segs[i]; return !T.must || !q || !q.may; };
 /* 工具列的筆、橡皮擦圖標：顏色和下方線條就是目前的顏色與粗細 */
@@ -23671,7 +23691,7 @@ const SLI = {
 };
 function slimMeta(x) {
   const el = $('meta'); if (!el) return; const p = x.p, st = starOf(p);
-  const sb = p.intro ? '' : isOwner ? `<button class="starbtn" type="button" data-act="edit" aria-label="設定星等與標籤">${st ? starsHtml(st) : '未評星'} ✎</button>` : st ? starsHtml(st) : '';
+  const sb = p.intro ? '' : isOwner ? `<button class="starbtn" type="button" data-act="edit" aria-label="設定標題、星等與標籤">${st ? starsHtml(st) : '未評星'} ✎</button>` : st ? starsHtml(st) : '';
   el.innerHTML = `<div class="slm"><span class="slst">${tagPills(p)}${sb}${xmPill(p)}</span></div>`;
   const fb = $('favbtn'); if (fb) { const on = favSet.has(p.id); fb.setAttribute('aria-pressed', String(on)); fb.innerHTML = favIcon(on); }
 }
